@@ -11,7 +11,7 @@ _KEYWORD = r"\b(?:and|as|assert|async|await|break|case|catch|char|class|const|co
 _BUILTIN = r"\b(?:std|string|vector|cout|cin|endl|printf|self|cls|print|len|range|str|int|float|list|dict|set|tuple|bool|open|super|enumerate|zip|Exception)\b"
 _STR = r'''[rRbBuUfF]{0,2}(?:"""[\s\S]*?"""|\'\'\'[\s\S]*?\'\'\'|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')'''
 _COMMON = [
-    ("comment", re.compile(r"#[^\n]*|//[^\n]*|/\*[\s\S]*?\*/")),
+    ("comment", re.compile(r"#(?![A-Za-z_])[^\n]*|//[^\n]*|/\*[\s\S]*?\*/")),
     ("string", re.compile(_STR)),
     ("decorator", re.compile(r"@[A-Za-z_]\w*|^[ \t]*#[ \t]*[A-Za-z_]\w*", re.M)),
     ("number", re.compile(r"\b0[xX][0-9A-Fa-f]+\b|\b\d[\d_]*(?:\.\d+)?(?:[eE][+-]?\d+)?[jJfFlLuU]*\b")),
